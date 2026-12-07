@@ -25,7 +25,7 @@ export default function ProgramsSection({ programs, onExplore }) {
               </button>
               <div className="work-copy">
                 <program.icon className="work-icon" size={30} aria-hidden="true" />
-                <h3>{program.name}</h3>
+                <h3><a href={`/programs#${program.slug}`}>{program.name}</a></h3>
                 {program.slug === "agriculture" && <p className="work-status">Planning &amp; partnerships</p>}
                 <p className="work-description">{summaries[program.slug]}</p>
                 <button className="work-explore" onClick={() => onExplore(index)} aria-label={`Explore program: ${program.name}`}>

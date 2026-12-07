@@ -1,6 +1,7 @@
-export const siteUrl = "https://ekatvabharatfoundation.com";
+export const siteUrl = "https://www.ekatvabharatfoundation.com";
 export const siteName = "Ekatvabharat Foundation";
 export const seoPages = {
+  "/programs/retail-management": { title: "Free Retail Management Course in Pune | Ekatvabharat", description: "Explore a free, one-month Retail Management course in Pune for ages 18–30. Contact the course team about training, job support and upcoming batch details.", label: "Retail Management", image: "/media/retail-management-social.png", imageAlt: "Free Retail Management course in Pune: one month, ages 18–30. Call or WhatsApp +91 99706 67166.", imageWidth: 1200, imageHeight: 630 },
   "/": { title: "NGO in Pune for Skills & Community Care | Ekatvabharat Foundation", description: "Ekatvabharat Foundation is a Pune-based NGO established in 2021. Explore skills training, community activities, volunteering and partnership opportunities.", label: "Home" },
   "/about": { title: "About Our Pune NGO | Ekatvabharat Foundation", description: "Meet Ekatvabharat Foundation, a Section 8 nonprofit founded in Pune in 2021. Learn about our mission, leadership and community-focused approach.", label: "About us" },
   "/programs": { title: "Skills Training & Community Programs in Pune | Ekatvabharat", description: "Explore Earn & Learn skills training, community healthcare activities, women and youth empowerment, and proposed agriculture partnerships in Pune.", label: "Programs" },

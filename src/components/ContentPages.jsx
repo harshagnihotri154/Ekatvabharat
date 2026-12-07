@@ -1,3 +1,4 @@
+import RetailCourse, { RetailFeature } from "./RetailCourse";
 import React from "react";
 import {
   ArrowUpRight,
@@ -67,6 +68,7 @@ export default function ContentPages({
   openContact,
   setModal,
 }) {
+  if (path === "/programs/retail-management") return <RetailCourse />;
   const page = pageInfo[path];
   if (!page)
     return (
@@ -186,6 +188,7 @@ export default function ContentPages({
           </section>
         </>
       )}
+      {path === "/programs" && <RetailFeature compact />}
       {path === "/programs" && (
         <section className="container section program-details-list">
           <nav className="program-jump-links" aria-label="Program focus areas">{programDetails.map((program, i) => <a key={program.slug} href={`#${program.slug}`}><span>0{i + 1}</span>{program.name}<ArrowRight size={16} aria-hidden="true" /></a>)}</nav>
@@ -202,7 +205,6 @@ export default function ContentPages({
                   alt={`Illustration representing ${program.name.toLowerCase()}`}
                   loading="lazy"
                 />
-                <p className="image-note">Illustrative program image</p>
               </div>
               <div>
                 <p className="eyebrow">
@@ -405,9 +407,6 @@ export default function ContentPages({
             </a>
             <a className="contact-direct" href="tel:+919272799605">
               +91 92727 99605
-            </a>
-            <a className="contact-direct" href="tel:+919657723904">
-              +91 96577 23904
             </a>
             <p>
               Choose what you’d like to discuss. Your enquiry is saved securely

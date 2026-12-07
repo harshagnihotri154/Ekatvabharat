@@ -78,4 +78,20 @@ Set `MONGODB_URI` and `MONGODB_DB_NAME` in server-only environment variables. Lo
 
 The production build prerenders the existing React pages, adds route-specific search/social metadata and structured data, and generates `sitemap.xml` and `robots.txt`. Keep the build command as `npm run build` and output directory as `dist` on Vercel.
 
-See [the SEO plan and owner checklist](docs/SEO-PLAN.md) for Search Console, content and local visibility work. Run `npm run test:seo` after building (requires Playwright Chromium or `CHROME_PATH`). The official canonical domain is configured in `src/seo/pages.js`.
+See [the SEO plan and owner checklist](docs/SEO-PLAN.md) for Search Console, content and local visibility work. Run `npm run test:seo` after building (requires Playwright Chromium or `CHROME_PATH`). The official canonical domain is configured in `src/seo/pages.js` and matches the live www hostname. `vercel.json` normalizes trailing slashes and index.html aliases. After deploying, run `npm run audit:seo:live` for a read-only production audit; the report is saved to `artifacts/seo-live-audit.json`.
+
+
+## Retail Management course
+
+`/programs/retail-management` is linked from the homepage and Programs page. Course content and FAQs live in `src/data/retailCourse.js`; enquiry buttons open WhatsApp or the telephone dialler using the dedicated course number. No API or form submission is needed for this journey, and no seat count is displayed.
+
+The advertised deadline is 5 January 2027. The page switches to upcoming-batch messaging at midnight on 6 January in India; prerendered fallback wording identifies the advertised date without claiming admissions are open. Confirm a new intake before changing dates. Start date, exact venue, education requirements and certification remain enquiries to the team.
+
+`public/media/retail-management-preview.mp4` is a 22.5-second silent excerpt of the supplied promotional video, reduced from the 25 MB original to approximately 6.4 MB. It loads only on interaction. The poster image is a frame from that excerpt. The original seat-count poster is not published. Text-only sharing artwork is reproducible with `CHROME_PATH=... node scripts/create-retail-social.mjs`.
+
+Validate with `npm run build`, `npm run test:seo` and `npx playwright test tests/retail.spec.js tests/pages.spec.js` (set CHROME_PATH when required). The course is prepared locally; deploy the project before sharing the public URL.
+
+
+## Form backend status (7 December 2026)
+
+Use `npm run dev:api:local` with `npm run db:local` and `npm run dev:web` for a working local form without changing cloud secrets. Browser-to-database submission has been verified. The native Vercel functions in `api/` enable enquiry persistence and protected staff review on the existing website once deployed with working Atlas credentials/network access. See the first section of DEPLOYMENT.md for exact production variables and limitations. Email delivery and online payments are not enabled by the Vercel form adapter.

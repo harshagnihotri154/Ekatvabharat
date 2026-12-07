@@ -2,8 +2,7 @@ import { openDatabase } from "./database.mjs";
 import { createGateway } from "./payments.mjs";
 import { createApp } from "./app.mjs";
 import { startWorker } from "./worker.mjs";
-import express from "express";
-import { resolve } from "node:path";
+import { serveFrontend } from "./frontend.mjs";
 const env = process.env;
 if (
   env.NODE_ENV === "production" &&
@@ -26,10 +25,7 @@ const db = await openDatabase(env.MONGODB_URI, env.MONGODB_DB_NAME || "ekatvabha
 const gateway = createGateway(env);
 const { app, updatePayment } = createApp({ db, gateway, env });
 if (env.NODE_ENV === "production" && env.SERVE_FRONTEND !== "false") {
-  app.use(express.static(resolve("dist")));
-  app.get("/{*path}", (_req, res) =>
-    res.status(404).sendFile(resolve("dist/404.html")),
-  );
+  serveFrontend(app);
 }
 const stopWorker = startWorker({ db, gateway, updatePayment, env });
 const port = Number(env.PORT || env.API_PORT || 4001);

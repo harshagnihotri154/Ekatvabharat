@@ -1,3 +1,4 @@
+import { RetailAnnouncement, RetailFeature } from "./components/RetailCourse";
 import FrequentlyAskedQuestions from "./components/FrequentlyAskedQuestions";
 import { seoPages, missingSeo } from "./seo/pages";
 import React, { useEffect, useRef, useState } from "react";
@@ -230,11 +231,13 @@ export default function App({ initialPath }) {
           </button>
         </div>
       </header>
+      {isHome && <RetailAnnouncement />}
       <main id="main" className={isHome ? "home-journal" : undefined}>
         {isHome ? (
           <>
             <HeroCarousel />
             <EvidenceStrip />
+            <RetailFeature />
             <PurposeSection />
             <ProgramsSection programs={programs} onExplore={(index) => setModal({ type: "program", index })} />
             <section className="earn-section" id="earn-learn">
@@ -502,9 +505,6 @@ export default function App({ initialPath }) {
             <a href="tel:+919272799605">
               <Phone size={16} /> +91 92727 99605
             </a>
-            <a href="tel:+919657723904">
-              <Phone size={16} /> +91 96577 23904
-            </a>
             <button
               className="text-link light-link"
               onClick={() => openContact("General enquiry")}
@@ -533,7 +533,7 @@ export default function App({ initialPath }) {
           <a href="#main">Back to top ↑</a>
         </div>
       </footer>
-      {!modal && showContribute && path !== "/donate" && path !== "/admin" && (
+      {!modal && showContribute && path !== "/donate" && path !== "/admin" && path !== "/programs/retail-management" && (
         <a className="mobile-contribute" href="/donate">
           Make a contribution <ArrowUpRight size={18} />
         </a>

@@ -21,3 +21,8 @@ Do not add another Google configuration tag: the existing published Google tag a
 GTM account configuration is not performed by this repository. Code changes require deploying the frontend; the API must also be live for successful submissions.
 
 Reference: https://support.google.com/tagmanager/answer/13034206
+
+
+## Retail course contact intent
+
+The Retail Management page emits `retail_whatsapp_click` and `retail_call_click`. These contain only the fixed event name, with no message text or personal data. They measure contact intent, not saved enquiries, admissions or confirmed conversions. Add a separate GTM Custom Event trigger matching `^retail_(whatsapp|call)_click$` and a GA4 event tag using the existing destination if these metrics are wanted. Account-side publication remains outstanding.

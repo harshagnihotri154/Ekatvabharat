@@ -1,0 +1,71 @@
+/* Retail uses the site's shared PageIntro, page-split, page-three and button styles. */
+.retail-announcement { display:flex; justify-content:center; align-items:center; flex-wrap:wrap; gap:8px 24px; padding:12px 20px; background:#f6f3eb; color:#112b3c; border-bottom:1px solid #e1ded4; font-size:12px; text-align:center; }
+.retail-announcement span { display:inline-flex; align-items:center; gap:8px; text-decoration:underline; text-underline-offset:4px; }
+.retail-feature { align-items:center; gap:64px; }
+.retail-page .page-intro-visual img { object-position:center 44%; }
+.retail-feature-visual { margin:0; }
+.retail-feature .retail-feature-visual img { width:100%; height:330px; object-fit:cover; object-position:center 44%; }
+.retail-feature .image-note { margin:10px 0 0; color:#59636a; font-size:11px; }
+.retail-feature-copy h2 { font-family:Inter,sans-serif; font-size:clamp(28px,3vw,42px); font-weight:600; letter-spacing:-.04em; line-height:1.2; margin:0 0 24px; }
+.retail-feature-copy .eyebrow { font-size:10px; letter-spacing:.13em; }
+.retail-actions { display:flex; flex-wrap:wrap; gap:12px; }
+.retail-call { background:transparent; color:#0b2032; border:1px solid #0b2032; }
+.retail-actions .button { font-size:12px; min-height:48px; }
+.retail-deadline { color:#52616b; font-size:13px; margin:20px 0; }
+.retail-section-intro { max-width:660px; }
+.retail-page .retail-modules { grid-template-columns:repeat(2,minmax(0,1fr)); }
+.retail-modules article > span { color:#825013; font-size:11px; }
+.retail-page .retail-modules h3 { margin-top:14px; }
+.retail-video { margin:0 auto; width:min(100%,340px); }
+.retail-video video { display:block; width:100%; aspect-ratio:9/16; background:#0b2032; }
+.retail-video figcaption { color:#59636a; font-size:11px; margin-top:12px; }
+.retail-preview-grid h3 { margin-top:26px; }
+.retail-enquire ol { margin:0; padding-left:24px; }
+.retail-enquire li { padding:0 0 22px 10px; }
+.retail-enquire li strong,.retail-enquire li span { display:block; }
+.retail-enquire li span { margin-top:8px; color:#52616b; font-size:14px; line-height:1.8; }
+.retail-number { font-size:clamp(22px,2.5vw,30px); font-weight:600; }
+.retail-sticky { display:none; }
+@media(max-width:700px) {
+ .retail-feature { grid-template-columns:1fr; gap:28px; }
+ .retail-feature .retail-feature-visual img { height:240px; }
+ .retail-page .retail-modules { grid-template-columns:1fr; }
+ .retail-actions { flex-direction:column; align-items:stretch; }
+ .retail-sticky { display:flex; position:fixed; bottom:0; left:0; right:0; z-index:80; gap:8px; padding:10px 12px calc(10px + env(safe-area-inset-bottom)); background:#fff; border-top:1px solid #d9dbd7; }
+ .retail-sticky .button { flex:1; min-height:48px; padding:10px 8px; font-size:11px; gap:6px; text-align:center; }
+ body:has(.retail-page) { padding-bottom:90px; }
+}
+
+/* Homepage feature follows the journal's serif headings and soft green panels. */
+.home-journal .retail-home { display:block; padding-top:38px; padding-bottom:12px; }
+.retail-home-panel { display:grid; grid-template-columns:1.45fr 1fr; background:#edf0e8; border:1px solid #d4dccf; }
+.retail-home-copy { padding:36px 40px; }
+.home-journal .retail-home .eyebrow { display:flex; align-items:center; flex-wrap:wrap; gap:18px; margin:0 0 22px; color:#52616b; font-size:10px; }
+.retail-home .eyebrow span { border-left:1px solid #aebbaa; padding-left:18px; color:#755019; }
+.home-journal .retail-home h2 { font-family:Georgia,serif; font-weight:400; font-size:clamp(32px,3.3vw,46px); line-height:1.12; letter-spacing:-.035em; margin:0 0 18px; }
+.retail-home h2 em { font-weight:400; color:#4d654d; }
+.retail-home-description { color:#52616b; font-size:14px; line-height:1.8; margin:0; }
+.retail-home-facts { display:flex; flex-wrap:wrap; gap:0; list-style:none; padding:0; margin:22px 0 26px; color:#263e30; font-size:12px; font-weight:600; }
+.retail-home-facts li+li { border-left:1px solid #aebbaa; margin-left:18px; padding-left:18px; }
+.retail-home-bottom { display:flex; align-items:center; flex-wrap:wrap; gap:12px 20px; }
+.retail-home-bottom .button { font-size:12px; min-height:48px; padding:14px 20px; }
+.retail-home-bottom p { color:#52616b; font-size:11px; margin:0; }
+.retail-home-image { margin:20px 20px 20px 0; position:relative; min-height:320px; overflow:hidden; }
+.retail-home-image img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:center 44%; }
+.retail-home-image figcaption { position:absolute; bottom:0; left:0; right:0; display:flex; justify-content:space-between; flex-wrap:wrap; gap:6px 16px; padding:16px 18px; background:#0b2032; color:#fff; font-size:11px; line-height:1.5; }
+.retail-home-image small { font-size:9px; color:#d0dce3; }
+@media(max-width:900px) {
+ .retail-home-panel { grid-template-columns:1.2fr 1fr; }
+ .retail-home-copy { padding:28px; }
+ .retail-desktop-break { display:none; }
+}
+@media(max-width:650px) {
+ .home-journal .retail-home { padding-top:24px; padding-bottom:0; }
+ .retail-home-panel { grid-template-columns:1fr; }
+ .retail-home-copy { padding:26px 22px; }
+ .home-journal .retail-home h2 { font-size:34px; }
+ .retail-home-image { margin:0 14px 14px; min-height:230px; }
+ .retail-home-image img { object-position:center 43%; }
+ .retail-home-bottom { align-items:flex-start; flex-direction:column; }
+ .retail-home-bottom .button { width:100%; }
+}

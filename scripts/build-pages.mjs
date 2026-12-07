@@ -43,6 +43,22 @@ function output(path, seo) {
       })),
     });
   }
+  if (path === "/programs/retail-management") {
+    const breadcrumb = graph.find(node => node["@type"] === "BreadcrumbList");
+    breadcrumb.itemListElement = [
+      {"@type":"ListItem", position:1, name:"Home", item:`${siteUrl}/`},
+      {"@type":"ListItem", position:2, name:"Programs", item:`${siteUrl}/programs`},
+      {"@type":"ListItem", position:3, name:"Retail Management", item:url},
+    ];
+    webpage.mainEntity = {"@id": `${url}#course`};
+    graph.push({"@type":"Course", "@id":`${url}#course`, name:"Retail Management", url,
+      description:"A free, one-month Retail Management course in Pune for ages 18–30, covering billing, sales operations, customer service and merchandising.",
+      provider:[{"@id":organization["@id"]}, {"@type":"Organization",name:"Bharat Institute of Management"}],
+      timeRequired:"P1M", isAccessibleForFree:true,
+    });
+  }
+  const socialImage = `${siteUrl}${seo.image || "/images/logo.jpeg"}`;
+  const socialAlt = escape(seo.imageAlt || "Ekatvabharat Foundation logo");
   const metadata = `
     <meta name="robots" content="${seo.noindex ? "noindex, nofollow" : "index, follow, max-image-preview:large"}" />
     ${seo.noindex ? "" : `<link rel="canonical" href="${url}" />`}
@@ -52,13 +68,13 @@ function output(path, seo) {
     <meta property="og:title" content="${escape(seo.title)}" />
     <meta property="og:description" content="${escape(seo.description)}" />
     <meta property="og:url" content="${url}" />
-    <meta property="og:image" content="${siteUrl}/images/logo.jpeg" />
-    <meta property="og:image:alt" content="Ekatvabharat Foundation logo" />
-    <meta property="og:image:width" content="425" />
-    <meta property="og:image:height" content="425" />
-    <meta name="twitter:image" content="${siteUrl}/images/logo.jpeg" />
-    <meta name="twitter:image:alt" content="Ekatvabharat Foundation logo" />
-    <meta name="twitter:card" content="summary" />
+    <meta property="og:image" content="${socialImage}" />
+    <meta property="og:image:alt" content="${socialAlt}" />
+    <meta property="og:image:width" content="${seo.imageWidth || 425}" />
+    <meta property="og:image:height" content="${seo.imageHeight || 425}" />
+    <meta name="twitter:image" content="${socialImage}" />
+    <meta name="twitter:image:alt" content="${socialAlt}" />
+    <meta name="twitter:card" content="${seo.image ? "summary_large_image" : "summary"}" />
     <meta name="twitter:title" content="${escape(seo.title)}" />
     <meta name="twitter:description" content="${escape(seo.description)}" />
     ${seo.noindex ? "" : `<script type="application/ld+json">${JSON.stringify({"@context":"https://schema.org","@graph":graph}).replaceAll("<","\\u003c")}</script>`}

@@ -1,6 +1,8 @@
 # Ekatvabharat Foundation: search visibility plan
 
-Prepared 17 November 2026. Production domain: https://ekatvabharatfoundation.com
+Prepared 17 November 2026; updated 7 December 2026. Production domain: https://www.ekatvabharatfoundation.com
+
+Current status: the 7 December implementation below is validated locally, not deployed. The live non-www domain redirects to www; www is now the canonical hostname in code. Earlier audit observations below are historical.
 
 ## Objective and limits
 
@@ -8,7 +10,7 @@ Help people find the foundation when looking for a Pune NGO, practical skills op
 
 This is an evidence-led implementation plan, not a claim of keyword-volume research. Search Console access and competitor traffic data were not supplied. Validate the initial query priorities against actual impressions after indexing.
 
-## Audit and changes shipped
+## Initial audit and implementation (November 2026)
 
 The live homepage and /about returned an empty React root before JavaScript executed. /robots.txt and /sitemap.xml returned 404. Canonical metadata was absent. JavaScript also overwrote the generated page titles. Unknown URLs already returned 404 on the live deployment. A check of the www hostname failed certificate hostname validation; confirm its DNS, Vercel domain assignment and certificate before enabling the permanent redirect.
 
@@ -44,9 +46,9 @@ No thin duplicate city pages or keyword-stuffed lists. Broader agriculture and h
 
 1. In Vercel, confirm the new main-branch deployment succeeds. Production build remains `npm run build`; output remains `dist`. The SSR bundle is temporary build tooling, not an always-running server.
 2. Add the Domain property `ekatvabharatfoundation.com` in Google Search Console. Copy Google's TXT verification record into the domain's DNS and verify. Do not invent a verification value. Keep the TXT record afterward.
-3. In Search Console → Sitemaps, submit `https://ekatvabharatfoundation.com/sitemap.xml`. Inspect /, /about, /programs and /get-involved with URL Inspection and request indexing once if eligible.
+3. In Search Console → Sitemaps, submit `https://www.ekatvabharatfoundation.com/sitemap.xml`. Inspect /, /about, /programs and /get-involved with URL Inspection and request indexing once if eligible.
 4. Test / and /programs in Google's Rich Results Test. Structured data is descriptive and does not guarantee a special result. Validate canonical selection after Google recrawls.
-5. Confirm www redirects permanently to the preferred non-www domain through hosting domain settings; protect preview deployments from indexing. Do not point the canonical at a temporary Vercel or ngrok URL.
+5. Keep the existing non-www → www permanent redirect through hosting domain settings; protect preview deployments from indexing. Do not point the canonical at a temporary Vercel or ngrok URL.
 6. Confirm the production API works: enquiry success requires a running backend and Atlas. SMTP and Razorpay live configuration remain separate from SEO. A visible form alone is not proof that submissions work.
 7. Publish the success-event GA4 tags described in ANALYTICS.md, then mark actual success events as key events. Do not count clicks as completed donations.
 8. Confirm eligibility before claiming a Google Business Profile. Use real details and staffed in-person service arrangements only. Do not fabricate a street address; the website intentionally lists only Pune.
@@ -100,3 +102,31 @@ Google’s guidance says normal SEO foundations apply to AI features and no spec
 - https://developers.google.com/search/docs/appearance/ai-features
 - https://developers.google.com/search/docs/appearance/structured-data/sd-policies
 - https://developers.google.com/search/blog/2023/08/howto-faq-changes
+
+
+## Implementation and live baseline — 7 December 2026
+
+Live checks confirmed that the apex domain returns 308 to www, while www serves the homepage successfully with a valid TLS connection through curl. Live canonical tags and sitemap URLs still referenced the apex hostname. `/about`, `/about/` and `/about/index.html` all returned 200, creating unnecessary duplicate URL variants. `/api/health` returned 404. These observations do not establish indexing or ranking status.
+
+Changes prepared in this workspace:
+- Align canonical URLs, social URLs, structured-data IDs, sitemap entries and robots sitemap declaration with the live www hostname through `src/seo/pages.js`.
+- Add Vercel clean URLs, no trailing slash and explicit permanent redirects for known index.html aliases. Hosting-level hostname redirection already exists; do not reverse it.
+- Share production Express frontend routing with the SEO checks. Canonical routes return 200 directly; known aliases redirect permanently and preserve query parameters, including contribution amounts. Unknown URLs remain 404.
+- Add visible FAQs and matching schema to Contact, Donate and Transparency using facts already published on the site. Historical results remain dated, and payment availability remains conditional.
+- Link each homepage program heading directly to its detailed program anchor, accessible without JavaScript. Retain the existing preview dialogs.
+- Align the contact page with the primary phone retained in the user's footer edit.
+- Add `npm run audit:seo:live`: a read-only check of deployed canonical URLs, prerendered headings, sitemap, robots declaration, redirects and 404 behavior. The JSON report is written to ignored `artifacts/seo-live-audit.json`; failures exit nonzero. It intentionally fails against the old deployment until changes ship.
+
+### Release checks
+
+Run `npm run build` and `npm run test:seo` (set CHROME_PATH when using installed Chrome). Run the page accessibility and interaction suite with `npx playwright test tests/pages.spec.js`. Deploy through the existing Vercel project, then run `npm run audit:seo:live`. Confirm both Googlebot and OAI-SearchBot can retrieve pages through production firewall settings; an HTTP user-agent simulation alone does not prove access for verified crawler IPs. The current wildcard robots policy permits public search crawling and excludes API routes. No new training-crawler preference is imposed.
+
+### Remaining account and content dependencies
+
+No authenticated Vercel, Search Console, Bing Webmaster Tools or GTM integration was available in this session. Production deployment, sitemap submission, indexing reports and analytics-tag publication remain outstanding. The live API health failure must be resolved before successful on-site enquiries and payment conversions can be verified. No real enquiry, payment or email was sent in this work.
+
+Request verified current intake dates, eligibility, fees, volunteer roles and official social URLs before adding them. Publish only approved, redacted reports and permissioned activity evidence. No new address, accreditation, review, result total or partner endorsement has been invented.
+
+After release, compare successive 28-day periods for indexed public pages, branded/non-branded query impressions and clicks, landing-page enquiries, and confirmed contribution events. Record AI referrals where available and keep a small dated sample of relevant AI-search prompts and cited URLs; treat these samples as observations, not a stable ranking score. Account data is required to establish a numeric baseline.
+
+Current guidance: [Google AI search optimization](https://developers.google.com/search/docs/fundamentals/ai-optimization-guide), [OpenAI crawler controls](https://developers.openai.com/api/docs/bots), [Vercel project configuration](https://vercel.com/docs/project-configuration).

@@ -1,3 +1,37 @@
+# Vercel enquiry forms — current deployment option
+
+The project now includes native Node API functions in `api/` for `/api/enquiries`, `/api/health`, `/api/config` and protected admin login, logout, overview and enquiry status updates. The frontend stays on the existing Vercel project; no API rewrite to Render is needed for these functions. See [Vercel Node function documentation](https://vercel.com/docs/functions/runtimes/node-js).
+
+Set these server-side variables in the existing Vercel project's Production environment, then redeploy the updated repository:
+
+| Variable | Value |
+| --- | --- |
+| MONGODB_URI | Atlas replica-set connection string from the existing secret configuration |
+| MONGODB_DB_NAME | The intended production database name |
+| ADMIN_TOKEN | A private random token of at least 32 characters; never a VITE_ variable |
+| APP_ORIGINS | `https://www.ekatvabharatfoundation.com,https://ekatvabharatfoundation.com,https://ekatvabharat.vercel.app` |
+| CONTACT_EMAIL | `info@ekatvabharatfoundation.com` |
+
+Use Node 22.x or a supported newer runtime. Build command remains `npm run build`, output `dist`. Do not add a catch-all rewrite to index.html that intercepts `/api`. Keep credentials out of Git and client bundles. Confirm Atlas permits the deployment's network connections and its database user has the required permissions. The supplied Atlas connection failed TLS negotiation from the development machine on 7 December 2026; the exact network/account cause was not established. TLS verification has not been disabled.
+
+After redeploying, `/api/health` must return HTTP 200 with `{"ok":true}`. Verify the form against a designated test database before accepting real enquiries; inspect saved enquiries from `/admin` with the admin token. Account access is required to verify or change Vercel environment variables; the local .env is not automatically deployed.
+
+This deployment option saves enquiries and queues notification records. It does **not** run the existing email/payment background worker. Staff can review enquiries in the admin dashboard. Automated mail requires separately configured delivery and a durable worker; adding SMTP variables alone does not start a worker in Vercel. Online payments remain disabled in this form-only Vercel adapter. The always-running service option below remains appropriate for payments, reconciliation and email retries.
+
+## Local form development
+
+The cloud .env is preserved. Run these in separate terminals:
+
+```sh
+npm run db:local
+npm run dev:api:local
+npm run dev:web
+```
+
+Local mode uses `ekatvabharat_local` on the local replica set, localhost origins and port 4001. It disables outbound email and payments. `node --test tests/api/vercel.test.mjs` exercises the Vercel handlers against a disposable local database, including real persistence, duplicate prevention, invalid inputs, origin restrictions and admin authentication. A browser submission through the actual local Vite proxy was also verified and its test records removed.
+
+---
+
 # Deploying the upgraded website
 
 ## Runtime

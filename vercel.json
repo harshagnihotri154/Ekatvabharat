@@ -1,0 +1,77 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "redirects": [
+    {
+      "source": "/index.html",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/about/index.html",
+      "destination": "/about",
+      "permanent": true
+    },
+    {
+      "source": "/programs/index.html",
+      "destination": "/programs",
+      "permanent": true
+    },
+    {
+      "source": "/community/index.html",
+      "destination": "/community",
+      "permanent": true
+    },
+    {
+      "source": "/partnerships/index.html",
+      "destination": "/partnerships",
+      "permanent": true
+    },
+    {
+      "source": "/get-involved/index.html",
+      "destination": "/get-involved",
+      "permanent": true
+    },
+    {
+      "source": "/donate/index.html",
+      "destination": "/donate",
+      "permanent": true
+    },
+    {
+      "source": "/contact/index.html",
+      "destination": "/contact",
+      "permanent": true
+    },
+    {
+      "source": "/transparency/index.html",
+      "destination": "/transparency",
+      "permanent": true
+    },
+    {
+      "source": "/privacy/index.html",
+      "destination": "/privacy",
+      "permanent": true
+    },
+    {
+      "source": "/donation-policy/index.html",
+      "destination": "/donation-policy",
+      "permanent": true
+    },
+    {
+      "source": "/admin/index.html",
+      "destination": "/admin",
+      "permanent": true
+    },
+    {
+      "source": "/programs/retail-management/index.html",
+      "destination": "/programs/retail-management",
+      "permanent": true
+    }
+  ],
+  "functions": {
+    "api/**/*.js": {
+      "maxDuration": 30
+    }
+  }
+}

@@ -21,7 +21,7 @@ export default function PartnershipSection({ onEnquire }) {
         </div>
         <figure className="partnership-visual">
           <img src="/images/hero-community-learning.webp" alt="Illustrative scene of women learning practical skills together" loading="lazy" width="1536" height="1024" />
-          <figcaption><span>Opportunity grows<br /><strong>when we work together.</strong></span><small>Illustrative visual</small></figcaption>
+          <figcaption><span>Opportunity grows<br /><strong>when we work together.</strong></span></figcaption>
         </figure>
       </div>
       <div className="collaborator-strip">
