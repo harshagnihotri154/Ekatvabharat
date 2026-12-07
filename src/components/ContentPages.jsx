@@ -1,3 +1,4 @@
+import EnquiryForm from "./EnquiryForm";
 import RetailCourse, { RetailFeature } from "./RetailCourse";
 import React from "react";
 import {
@@ -355,20 +356,13 @@ export default function ContentPages({
               </div>
             </div>
           </section>
-          <section className="container section">
-            <p className="eyebrow">START A CONVERSATION</p>
-            <h2>Let’s shape the next project.</h2>
-            <p className="page-intro">
-              Tell us your focus area, community or location, proposed timeline
-              and how you’d like to participate. Our team will discuss scope,
-              documentation and next steps with you.
-            </p>
-            <button
-              className="text-link"
-              onClick={() => openContact("CSR partnership")}
-            >
-              Contact our partnerships team <ArrowUpRight size={18} />
-            </button>
+          <section className="container section page-split">
+            <div>
+              <p className="eyebrow">CSR PARTNERSHIP ENQUIRY</p>
+              <h2>Let’s shape the next project.</h2>
+              <p>Tell us your organisation, focus area and proposed timeline. Our team will discuss scope, documentation and next steps with you.</p>
+            </div>
+            <EnquiryForm formType="partnership" topic="CSR partnership" />
           </section>
         </>
       )}
@@ -432,6 +426,10 @@ export default function ContentPages({
           </article>
         </section>
       )}
+      {path === "/contact" && <section className="container section page-split" id="general-enquiry">
+        <div><p className="eyebrow">GENERAL ENQUIRY</p><h2>How can we help?</h2><p>Send a question to the foundation. For training, volunteering or partnerships, use the relevant enquiry option above.</p></div>
+        <EnquiryForm formType="general" />
+      </section>}
       {path !== "/donate" && path !== "/admin" && (
         <section className="page-cta">
           <div className="container">

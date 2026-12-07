@@ -1,3 +1,4 @@
+import { enquiryForms } from "../shared/enquiries.js";
 import express from "express";
 import helmet from "helmet";
 import { rateLimit } from "express-rate-limit";
@@ -26,12 +27,31 @@ const donateSchema = z.object({
   accessToken: z.string().regex(/^[a-f0-9]{64}$/),
 });
 const enquirySchema = z.object({
-  ...person,
+  name: person.name,
+  email: z.union([person.email, z.literal("")]).default(""),
+  phone: z.string().trim().max(25).default(""),
+  formType: z.enum(Object.keys(enquiryForms)).default("general"),
+  details: z.record(z.string(), z.string().trim().max(200)).default({}),
   topic: z.string().trim().min(2).max(150),
-  message: z.string().trim().min(10).max(3000),
+  message: z.string().trim().max(3000).default(""),
   consent: z.literal(true),
   requestKey: z.string().uuid(),
   website: z.string().max(0).optional(),
+}).superRefine((data, ctx) => {
+  const config = enquiryForms[data.formType];
+  const invalid = (path, message) => ctx.addIssue({ code: "custom", path: [path], message });
+  if (!config.emailOptional && !data.email) invalid("email", "Please enter a valid email address.");
+  if (config.phoneRequired && !data.phone) invalid("phone", "Please enter your phone number.");
+  if (data.phone && (!/^[+0-9() .-]+$/.test(data.phone) || data.phone.replace(/\D/g, "").length < 7 || data.phone.replace(/\D/g, "").length > 15)) invalid("phone", "Please enter a valid phone number.");
+  if (config.messageRequired && data.message.length < 10) invalid("message", "Please enter a message of at least 10 characters.");
+  const keys = new Set(config.fields.map(field => field.key));
+  if (Object.keys(data.details).some(key => !keys.has(key))) invalid("details", "Please use the fields for this enquiry type.");
+  for (const field of config.fields) {
+    const value = data.details[field.key] || "";
+    if (field.required && value.length < 1) invalid("details", `Please enter ${field.label.toLowerCase()}.`);
+    if (value && field.type === "number" && (!/^\d+$/.test(value) || Number(value) < field.min || Number(value) > field.max)) invalid("details", `${field.label} must be between ${field.min} and ${field.max}.`);
+    if (value && field.type !== "number" && value.length < 2) invalid("details", `Please enter ${field.label.toLowerCase()}.`);
+  }
 });
 async function queue(db, id, recipient, subject, body) {
   await db.update("outbox", { id }, { $setOnInsert: { id, recipient, subject, body, created_at: now(), status: "pending", attempts: 0, next_attempt: 0 } }, { upsert: true });
@@ -331,18 +351,19 @@ export function createApp({ db, gateway, env = process.env }) {
       return res
         .status(400)
         .json({
-          error: "Please enter your name, email, topic, message and consent.",
+          error: parsed.error.issues.find(issue => issue.code === "custom")?.message || "Please complete the required fields, valid contact details and consent.",
         });
     const data = parsed.data;
+    if (data.formType !== "general") data.topic = enquiryForms[data.formType].title;
     const old = await db.findOne("enquiries", { request_key: data.requestKey });
     if (old) return res.json({ id: old.id });
     const id = randomUUID();
     try {
       await db.transaction(async (tx) => {
         await tx.insert("enquiries", { id, request_key: data.requestKey, name: data.name, email: data.email,
-          topic: data.topic, message: data.message, created_at: now(), status: "new", consent_version: "2026-11-15" });
+          topic: data.topic, formType: data.formType, phone: data.phone, details: data.details, message: data.message, created_at: now(), status: "new", consent_version: "2026-12-07" });
         await queue(tx, `enquiry:${id}`, env.CONTACT_EMAIL || "info@ekatvabharatfoundation.com",
-          `Website enquiry: ${data.topic}`, `${data.name}\n${data.email}\nReference: ${id}\n\n${data.message}`);
+          `Website enquiry: ${data.topic}`, `${data.name}\n${data.email}\n${data.phone}\nCategory: ${data.topic}\nReference: ${id}\n${enquiryForms[data.formType].fields.map(field => `${field.label}: ${data.details[field.key] || "Not provided"}`).join("\n")}\n\n${data.message}`);
       });
     } catch (error) {
       if (error.code === 11000) {

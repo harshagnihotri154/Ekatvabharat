@@ -1,3 +1,4 @@
+import EnquiryForm from "./EnquiryForm";
 import React, { useEffect, useState } from "react";
 import { ArrowUpRight, Phone, MessageCircle, ArrowRight } from "lucide-react";
 import { retailCourse, retailWhatsApp, retailModules } from "../data/retailCourse";
@@ -21,6 +22,7 @@ function useIntakeClosed() {
 
 export function RetailActions({ sticky = false }) {
   return <div className={sticky ? "retail-sticky" : "retail-actions"}>
+    {!sticky && <a className="button button-navy" href="#retail-enquiry-form">Enquire online <ArrowRight size={18} aria-hidden="true" /></a>}
     <a className="button button-gold retail-whatsapp" href={retailWhatsApp} target="_blank" rel="noopener noreferrer" onClick={() => trackRetailContact("whatsapp")}><MessageCircle size={19} aria-hidden="true" /> Enquire on WhatsApp</a>
     <a className="button button-outline retail-call" href={`tel:${retailCourse.telephone}`} onClick={() => trackRetailContact("call")}><Phone size={18} aria-hidden="true" /> Call the course team</a>
   </div>;
@@ -105,6 +107,12 @@ export default function RetailCourse() {
       <div><p className="eyebrow">A CONVERSATION IS THE FIRST STEP</p><h2 id="retail-enquire-heading">Interested? Let’s talk.</h2><p>Call or WhatsApp the course team. They’ll explain the batch details, eligibility and admission process.</p><a className="retail-number" href={`tel:${retailCourse.telephone}`} onClick={() => trackRetailContact("call")}>{retailCourse.phone}</a></div>
       <ol><li><strong>Tell us you’re interested.</strong><span>Send a WhatsApp message or call the course team.</span></li><li><strong>Get the details you need.</strong><span>Ask about the schedule, location and entry requirements.</span></li><li><strong>Discuss your next step.</strong><span>The team will guide you through the admission process.</span></li></ol>
       <RetailActions />
+    </section>
+    <section className="page-tinted section" id="retail-enquiry-form" aria-labelledby="retail-form-heading">
+      <div className="container page-split">
+        <div><p className="eyebrow">RETAIL MANAGEMENT COURSE ENQUIRY</p><h2 id="retail-form-heading">Tell us about yourself.</h2><p>Share your phone number, age and location. The course team can follow up about the batch, venue and admission process.</p><p>Email is optional. Submitting this form registers your interest; it does not confirm admission.</p>{closed && <p>The advertised deadline has passed. You can enquire about upcoming batches.</p>}</div>
+        <EnquiryForm formType="retail" topic="Retail Management Course" />
+      </div>
     </section>
     <RetailActions sticky />
   </div>;

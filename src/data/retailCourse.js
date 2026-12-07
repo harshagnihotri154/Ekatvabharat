@@ -20,5 +20,5 @@ export const retailFaqs = [
   ["Where and when will classes take place?", "The course is advertised in Pune. Contact the team for the exact venue, batch start date and class timings."],
   ["What job support is available?", "Job support is advertised with the course. Contact the team to understand the assistance provided and the applicable process. This is not a guaranteed job offer."],
   ["Will I receive a certificate?", "Contact the course team to confirm whether a certificate is provided, who issues it and any completion requirements."],
-  ["How do I enquire?", "Call or WhatsApp +91 99706 67166. The advertised last date for this intake is 5 January 2027. After that date, contact the team about upcoming batches."],
+  ["How do I enquire?", "Use the Retail Management enquiry form on this page, or call or WhatsApp +91 99706 67166. The advertised last date for this intake is 5 January 2027. After that date, contact the team about upcoming batches."],
 ];

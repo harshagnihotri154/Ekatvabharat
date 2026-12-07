@@ -83,7 +83,7 @@ See [the SEO plan and owner checklist](docs/SEO-PLAN.md) for Search Console, con
 
 ## Retail Management course
 
-`/programs/retail-management` is linked from the homepage and Programs page. Course content and FAQs live in `src/data/retailCourse.js`; enquiry buttons open WhatsApp or the telephone dialler using the dedicated course number. No API or form submission is needed for this journey, and no seat count is displayed.
+`/programs/retail-management` is linked from the homepage and Programs page. Course content and FAQs live in `src/data/retailCourse.js`; enquiry buttons open WhatsApp or the telephone dialler using the dedicated course number. The course also has its own online enquiry form; WhatsApp and telephone remain alternative contact options. No seat count is displayed.
 
 The advertised deadline is 5 January 2027. The page switches to upcoming-batch messaging at midnight on 6 January in India; prerendered fallback wording identifies the advertised date without claiming admissions are open. Confirm a new intake before changing dates. Start date, exact venue, education requirements and certification remain enquiries to the team.
 
@@ -95,3 +95,12 @@ Validate with `npm run build`, `npm run test:seo` and `npx playwright test tests
 ## Form backend status (7 December 2026)
 
 Use `npm run dev:api:local` with `npm run db:local` and `npm run dev:web` for a working local form without changing cloud secrets. Browser-to-database submission has been verified. The native Vercel functions in `api/` enable enquiry persistence and protected staff review on the existing website once deployed with working Atlas credentials/network access. See the first section of DEPLOYMENT.md for exact production variables and limitations. Email delivery and online payments are not enabled by the Vercel form adapter.
+
+
+## Purpose-specific enquiry forms
+
+The shared definitions in `shared/enquiries.js` drive six forms: general contact, Retail Management, other course admission, volunteering, CSR partnerships and foundation document requests. Retail and course enquiries require a phone number and allow an optional email. Retail also requires an age of 18–30 and location. Other forms collect only the relevant structured details; the general form remains compatible with older submissions.
+
+All forms use `/api/enquiries`. Server validation enforces the selected form's required fields and canonical category, and stores `formType`, `phone` and `details` alongside the existing record. The admin dashboard displays these fields and supports older enquiries without them. Notifications remain queued as before. No additional collection, migration, environment variable or email delivery configuration is introduced.
+
+Retail, volunteering, partnerships and general contact forms are embedded on their corresponding pages. Course and document request buttons open purpose-specific dialogs. Form submission records an enquiry, never an admission confirmation. No uploaded documents or identity numbers are requested.

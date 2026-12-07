@@ -1,3 +1,4 @@
+import { enquiryForms } from "../../shared/enquiries";
 import React, { useEffect, useState } from "react";
 import { api } from "./EnquiryForm";
 export default function AdminPage() {
@@ -163,9 +164,11 @@ export default function AdminPage() {
               <article key={e.id}>
                 <h3>{e.topic}</h3>
                 <p>
-                  {e.name} · <a href={`mailto:${e.email}`}>{e.email}</a>
+                  {e.name}{e.email && <> · <a href={`mailto:${e.email}`}>{e.email}</a></>}{e.phone && <> · <a href={`tel:${e.phone.replace(/[^+0-9]/g, "")}`}>{e.phone}</a></>}
                 </p>
-                <p className="preserve-lines">{e.message}</p>
+                <p className="small-note">Category: {enquiryForms[e.formType]?.title || "General enquiry"}</p>
+                {e.details && <dl className="bank-details">{(enquiryForms[e.formType]?.fields || []).filter(field => e.details[field.key]).map(field => <div key={field.key}><dt>{field.label}</dt><dd>{e.details[field.key]}</dd></div>)}</dl>}
+                {e.message && <p className="preserve-lines">{e.message}</p>}
                 <label>
                   Follow-up status
                   <select

@@ -187,11 +187,14 @@ export default function InformationPages({ path, openContact }) {
   if (path === "/privacy")
     return (
       <section className="container section reading-width policy-copy">
-        <p className="eyebrow">WEBSITE NOTICE · 15 NOVEMBER 2026</p>
+        <p className="eyebrow">WEBSITE NOTICE · 7 DECEMBER 2026</p>
         <h2>What we collect</h2>
         <p>
-          Enquiry forms collect your name, email, topic and message so the
-          foundation can respond and track follow-up. Contribution forms collect
+          Enquiry forms collect your name, contact details, enquiry category and
+          message so the foundation can respond and track follow-up. Depending on
+          the form, we also ask for your age, city, education, course interests,
+          volunteering skills and availability, organisation details or documents
+          requested. Optional fields are marked. Contribution forms collect
           your name, email, chosen amount, cause preference and consent,
           alongside payment references and status.
         </p>

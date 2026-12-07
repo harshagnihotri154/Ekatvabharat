@@ -56,6 +56,9 @@ test("enquiry success only appears after persistence and errors preserve input",
   await page.goto("/get-involved");
   await page.getByLabel("Your name").fill("Test Volunteer");
   await page.getByLabel("Email address").fill("test@example.test");
+  await page.getByLabel("City / area").fill("Pune");
+  await page.getByLabel("Skills / interests").fill("Teaching");
+  await page.getByLabel("Your availability").fill("Weekends");
   await page
     .getByLabel("Your message")
     .fill("I would like to volunteer for local training.");

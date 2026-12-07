@@ -316,3 +316,31 @@ test("saved enquiry remains available through a fresh MongoDB connection", async
   try { assert.equal((await reconnected.findOne("enquiries", { id: result.body.id })).email, "persist@example.test"); }
   finally { await reconnected.close(); }
 });
+
+test("separate enquiry forms validate and persist their own contact and detail fields", async (t) => {
+  const f = await fixture(t);
+  const types = [
+    ["retail", { age: "22", location: "Pune", education: "Class 12" }, "Retail Management Course"],
+    ["course", { course: "Cookery", location: "Pune" }, "Course admission"],
+    ["volunteer", { location: "Pune", skills: "Teaching", availability: "Weekends" }, "Volunteering"],
+    ["partnership", { organisation: "Test Organisation", focus: "Skills training", timeline: "Next quarter" }, "CSR partnership"],
+    ["documents", { documents: "Annual report", financialYear: "2024–25" }, "Foundation document request"],
+    ["general", {}, "General question"],
+  ];
+  for (const [formType, details, expectedTopic] of types) {
+    const optionalEmail = ["retail", "course"].includes(formType);
+    const payload = { name: "Form Test", email: optionalEmail ? "" : "forms@example.test", phone: "+91 90000 00000", formType, details, topic: "General question", message: optionalEmail ? "" : "Please send the information requested.", consent: true, requestKey: randomUUID() };
+    const result = await f.call("/api/enquiries", payload);
+    assert.equal(result.status, 201, formType);
+    const saved = await f.db.findOne("enquiries", { id: result.body.id });
+    assert.equal(saved.formType, formType);
+    assert.equal(saved.phone, payload.phone);
+    assert.equal(saved.topic, expectedTopic);
+    assert.deepEqual(saved.details, details);
+  }
+  const retail = { name: "Invalid Test", email: "", phone: "+91 90000 00000", formType: "retail", details: { age: "22", location: "Pune" }, topic: "Retail", message: "", consent: true };
+  for (const changes of [{ phone: "" }, { details: { age: "17", location: "Pune" } }, { details: { age: "31", location: "Pune" } }, { details: { age: "22", location: "Pune", unrequested: "extra" } }, { formType: "unknown" }]) {
+    assert.equal((await f.call("/api/enquiries", { ...retail, ...changes, requestKey: randomUUID() })).status, 400);
+  }
+  assert.equal(await f.db.count("enquiries"), 6);
+});

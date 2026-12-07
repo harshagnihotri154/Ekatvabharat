@@ -1,3 +1,4 @@
+import { enquiryForms, enquiryTypeForTopic } from "../shared/enquiries";
 import { RetailAnnouncement, RetailFeature } from "./components/RetailCourse";
 import FrequentlyAskedQuestions from "./components/FrequentlyAskedQuestions";
 import { seoPages, missingSeo } from "./seo/pages";
@@ -573,7 +574,7 @@ export default function App({ initialPath }) {
           title={
             modal.topic === "Donation"
               ? "Give opportunity a helping hand."
-              : "Let’s make something meaningful."
+              : enquiryForms[enquiryTypeForTopic(modal.topic)].title
           }
           onClose={close}
         >
@@ -582,7 +583,7 @@ export default function App({ initialPath }) {
               ? "Contact our team for verified contribution details and documentation. No payment is taken on this website."
               : "Tell us a little about your interest. We’ll help you find the right next step."}
           </p>
-          <EnquiryForm topic={modal.topic} />
+          <EnquiryForm key={modal.topic} topic={modal.topic} />
         </Dialog>
       )}
     </>
